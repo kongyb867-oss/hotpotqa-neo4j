@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Knowledge Cluster</title>
+</head>
+
+<body>
+
+<h1>Knowledge Cluster</h1>
+
+<p>
+Top Connected Documents
+</p>
+
+<hr>
+
+{% for item in results %}
+
+<p>
+
+<b>{{ item.title }}</b>
+
+&nbsp;&nbsp;
+
+({{ item.freq }})
+
+</p>
+
+{% endfor %}
+
+<hr>
+
+<a href="/">
+
+Home
+
+</a>
+
+</body>
+</html>
+

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Knowledge Graph Visualization</title>
+
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        #network {
+            width: 100%;
+            height: 800px;
+            border: 1px solid #cccccc;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Knowledge Graph Visualization</h1>
+
+<p>
+Interactive visualization of document communities discovered from HotpotQA.
+</p>
+
+<div id="network"></div>
+
+<script>
+
+let rawData = {{ graph_data|tojson }};
+
+let nodes = [];
+let edges = [];
+
+let nodeMap = {};
+
+rawData.forEach(item => {
+
+    if (!(item.source in nodeMap)) {
+
+        nodeMap[item.source] = true;
+
+        nodes.push({
+            id: item.source,
+            label: "",
+            title: item.source,
+            shape: "dot",
+            size: 20
+        });
+    }
+
+    if (!(item.target in nodeMap)) {
+
+        nodeMap[item.target] = true;
+
+        nodes.push({
+            id: item.target,
+            label: "",
+            title: item.target,
+            shape: "dot",
+            size: 20
+        });
+    }
+
+    edges.push({
+        from: item.source,
+        to: item.target
+    });
+
+});
+
+let container = document.getElementById("network");
+
+let data = {
+
+    nodes: new vis.DataSet(nodes),
+
+    edges: new vis.DataSet(edges)
+
+};
+
+let options = {
+
+    nodes: {
+
+        shape: "dot",
+
+        size: 20,
+
+        font: {
+
+            size: 14
+
+        }
+
+    },
+
+    edges: {
+
+        width: 1
+
+    },
+
+    physics: {
+
+        enabled: true,
+
+        stabilization: true,
+
+        barnesHut: {
+
+            gravitationalConstant: -3000,
+
+            springLength: 150
+
+        }
+
+    },
+
+    interaction: {
+
+        hover: true,
+
+        zoomView: true,
+
+        dragView: true
+
+    }
+
+};
+
+new vis.Network(
+    container,
+    data,
+    options
+);
+
+</script>
+
+<br>
+
+<a href="/">Home</a>
+
+</body>
+
+</html>
+

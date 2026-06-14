@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Multi-Hop Result</title>
+</head>
+
+<body>
+
+<h1>Multi-Hop Query Result</h1>
+
+<p>
+Document:
+<b>{{ title }}</b>
+</p>
+
+<hr>
+
+{% for item in results %}
+
+<div>
+
+<p>
+
+<b>Source:</b>
+
+{{ item.source }}
+
+</p>
+
+<p>
+
+<b>Question:</b>
+
+{{ item.question }}
+
+</p>
+
+<p>
+
+<b>Target:</b>
+
+{{ item.target }}
+
+</p>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+<a href="/">
+Home
+</a>
+
+</body>
+</html>
+

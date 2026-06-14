@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Question Detail</title>
+</head>
+
+<body>
+
+<h1>Question Detail</h1>
+
+<p>
+<b>Question:</b>
+</p>
+
+<p>
+{{ detail.question }}
+</p>
+
+<hr>
+
+<p>
+<b>Answer:</b>
+</p>
+
+<p>
+{{ detail.answer }}
+</p>
+
+<hr>
+
+<p>
+<b>Supporting Documents:</b>
+</p>
+
+<ul>
+
+{% for doc in detail.documents %}
+
+<li>
+{{ doc }}
+</li>
+
+{% endfor %}
+
+</ul>
+
+<a href="/">
+Home
+</a>
+
+</body>
+</html>
+

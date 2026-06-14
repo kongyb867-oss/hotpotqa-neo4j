@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Search Result</title>
+</head>
+
+<body>
+
+<h1>Search Result</h1>
+
+<p>
+Keyword:
+<b>{{ keyword }}</b>
+</p>
+
+<hr>
+
+{% for item in results %}
+
+<div>
+
+<p>
+
+<a href="/question/{{ item.id }}">
+
+{{ item.id }}
+
+</a>
+
+</p>
+
+<p>
+{{ item.text }}
+</p>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+<a href="/">
+Back
+</a>
+
+</body>
+</html>
+

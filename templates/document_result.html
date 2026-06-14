@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Document Result</title>
+</head>
+
+<body>
+
+<h1>Document Search Result</h1>
+
+<p>
+Keyword:
+<b>{{ keyword }}</b>
+</p>
+
+<hr>
+
+{% for item in results %}
+
+<p>
+{{ item.title }}
+</p>
+
+<hr>
+
+{% endfor %}
+
+<a href="/">
+Home
+</a>
+
+</body>
+</html>
+

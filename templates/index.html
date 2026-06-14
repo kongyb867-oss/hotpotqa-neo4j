@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>HotpotQA Knowledge Graph</title>
+</head>
+
+<body>
+
+    <h1>HotpotQA Knowledge Graph</h1>
+
+    <hr>
+
+    <h2>Question Search</h2>
+
+    <form action="/search_question">
+
+        <input
+            type="text"
+            name="keyword"
+            placeholder="Search Question">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>Document Search</h2>
+
+    <form action="/search_document">
+
+        <input
+            type="text"
+            name="keyword"
+            placeholder="Search Document">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>Multi-Hop Query</h2>
+
+    <form action="/multihop_result">
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Document Title">
+
+        <button type="submit">
+            Multi-Hop Search
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>Knowledge Cluster</h2>
+
+    <a href="/cluster">
+
+    View Cluster Result
+
+    </a>
+
+    <hr>
+
+    <h2>Graph Visualization</h2>
+
+    <a href="/graph">
+    View Graph
+    </a>
+
+</body>
+
+</html>
+
